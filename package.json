@@ -1,0 +1,25 @@
+{
+  "name": "app-market-test",
+  "version": "1.0.0",
+  "description": "Test scripts for App Market",
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run test:api && npm run test:e2e",
+    "test:api": "node tests/api/communication.test.js",
+    "test:endpoints": "node tests/api/endpoints.test.js",
+    "test:auth": "node tests/api/auth.test.js",
+    "test:e2e": "npx playwright test",
+    "test:e2e:headed": "npx playwright test --headed",
+    "test:e2e:persistent": "npx playwright test --project=persistent-chromium",
+    "test:e2e:headless": "npx playwright test --project=chromium-headless",
+    "test:system-monitor": "npx playwright test tests/integration/system-monitor.test.js",
+    "test:report": "npx playwright show-report"
+  },
+  "dependencies": {
+    "axios": "^1.4.0",
+    "express-validator": "^7.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0"
+  }
+}

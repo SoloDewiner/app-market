@@ -1,0 +1,143 @@
+/* Reusable Tab Header Styles - Based on Product Management */
+.tab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bg-tertiary);
+  position: relative;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.tab-header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tab-header-title > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tab-header-icon {
+  font-size: 24px !important;
+  color: var(--primary-color);
+  flex-shrink: 0;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px !important;
+  min-height: 24px !important;
+  max-width: 24px !important;
+  max-height: 24px !important;
+  display: block !important;
+}
+
+.tab-header-icon svg {
+  width: 24px !important;
+  height: 24px !important;
+  max-width: 24px;
+  max-height: 24px;
+}
+
+.tab-header-title h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 600;
+  text-shadow: var(--glow-primary);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.tab-header-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.tab-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+/* Ensure refresh button stays visible */
+.tab-header-actions .btn-refresh {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .tab-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .tab-header-icon {
+    font-size: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px !important;
+    min-height: 20px !important;
+    max-width: 20px !important;
+    max-height: 20px !important;
+  }
+
+  .tab-header-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+    max-width: 20px;
+    max-height: 20px;
+  }
+
+  .tab-header-title h2 {
+    font-size: 22px;
+  }
+
+  .tab-header-subtitle {
+    font-size: 13px;
+  }
+  
+  .tab-header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .tab-header-icon {
+    font-size: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+  }
+
+  .tab-header-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    max-width: 18px;
+    max-height: 18px;
+  }
+
+  .tab-header-title h2 {
+    font-size: 20px;
+  }
+
+  .tab-header-subtitle {
+    font-size: 12px;
+  }
+}

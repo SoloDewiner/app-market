@@ -1,0 +1,142 @@
+/* Success animation */
+.circular-loader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: none !important;
+  animation: none !important;
+}
+
+.circular-loader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid rgba(0, 255, 0, 0.3);
+  border-top-color: #00ff00;
+  animation: spin 1s linear infinite;
+}
+
+.circular-loader.success::before {
+  border: 4px solid rgba(0, 255, 0, 0.3);
+  border-top-color: #00ff00;
+}
+
+.circular-loader.error::before {
+  border: 4px solid rgba(255, 0, 0, 0.3);
+  border-top-color: #ff0000;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.checkmark {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  animation: checkmark-fill 0.5s ease-out 0.5s forwards;
+  z-index: 2;
+  transform: rotate(0deg) !important;
+  right: 2px;
+}
+
+.checkmark::before {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 25px;
+  border-right: 4px solid #00ff00;
+  border-bottom: 4px solid #00ff00;
+  transform: rotate(45deg);
+  transform-origin: 0 0;
+  animation: checkmark-draw 0.5s ease-out 0.5s forwards;
+}
+
+.crossmark {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  animation: crossmark-fill 0.5s ease-out 0.5s forwards;
+  z-index: 2;
+  transform: rotate(0deg) !important;
+  top: 18px;
+  right: 9px;
+}
+
+.crossmark::before,
+.crossmark::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 25px;
+  background-color: #ff0000;
+  border-radius: 2px;
+  animation: crossmark-draw 0.5s ease-out 0.5s forwards;
+}
+
+.crossmark::before {
+  transform: rotate(45deg);
+}
+
+.crossmark::after {
+  transform: rotate(-45deg);
+}
+
+@keyframes checkmark-draw {
+  0% {
+    height: 0;
+    width: 0;
+    opacity: 1;
+  }
+  50% {
+    height: 0;
+    width: 10px;
+    opacity: 1;
+  }
+  100% {
+    height: 25px;
+    width: 10px;
+    opacity: 1;
+  }
+}
+
+@keyframes checkmark-fill {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes crossmark-draw {
+  0% {
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    height: 25px;
+    opacity: 1;
+  }
+}
+
+@keyframes crossmark-fill {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

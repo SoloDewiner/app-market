@@ -1,0 +1,264 @@
+/* Global Responsive Styles for All Dashboard Tabs */
+
+/* Base responsive container for all tabs */
+.dashboard-content > * {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure all tab containers are responsive */
+.dashboard-content [class*="-content"],
+.dashboard-content [class*="-container"],
+.dashboard-content [class*="-wrapper"] {
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Responsive tables across all tabs */
+.dashboard-content table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+/* Ensure table wrapper is scrollable */
+.dashboard-content [class*="-table-wrapper"],
+.dashboard-content [class*="-table-container"] > div {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Table cells should not shrink */
+.dashboard-content table th,
+.dashboard-content table td {
+  white-space: nowrap;
+  min-width: fit-content;
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+/* Force action buttons to stay in one line */
+.dashboard-content table [class*="action"],
+.dashboard-content table [class*="-actions"],
+.dashboard-content .action-buttons,
+.dashboard-content .table-actions {
+  display: flex;
+  gap: 8px;
+  white-space: nowrap;
+  flex-wrap: nowrap !important;
+  align-items: center;
+}
+
+.dashboard-content table [class*="action"] button,
+.dashboard-content table [class*="-actions"] button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Responsive forms and inputs */
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea,
+.dashboard-content button {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive flex containers */
+.dashboard-content [class*="flex"],
+.dashboard-content [class*="grid"] {
+  flex-wrap: wrap;
+}
+
+/* Tablet breakpoint */
+@media (max-width: 1024px) {
+  .dashboard-content [class*="-header"],
+  .dashboard-content [class*="-controls"],
+  .dashboard-content [class*="-filters"] {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dashboard-content [class*="-actions"] {
+    flex-wrap: wrap;
+  }
+}
+
+/* Tablet breakpoint - ensure tables scroll */
+@media (max-width: 1024px) {
+  .dashboard-content table {
+    min-width: 920px;
+  }
+
+  .dashboard-content [class*="-table-wrapper"],
+  .dashboard-content [class*="-table-container"] > div,
+  .dashboard-content .table-container {
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+
+  /* Ensure Product Management list view scrolls */
+  .dashboard-content .products-list,
+  .dashboard-content .product-list-container {
+    overflow-x: auto;
+  }
+}
+
+/* Mobile breakpoint */
+@media (max-width: 768px) {
+  .dashboard-content table {
+    min-width: 800px;
+    font-size: 0.9rem;
+  }
+
+  .dashboard-content table th,
+  .dashboard-content table td {
+    padding: 10px 12px;
+  }
+  /* Stack header elements vertically */
+  .dashboard-content [class*="-header"] {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  .dashboard-content [class*="-header-actions"] {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  /* Full-width controls */
+  .dashboard-content [class*="-controls"],
+  .dashboard-content [class*="-filters"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-content [class*="-controls"] > *,
+  .dashboard-content [class*="-filters"] > * {
+    width: 100% !important;
+    flex: 1 1 100%;
+  }
+
+  /* Responsive buttons */
+  .dashboard-content button,
+  .dashboard-content [class*="btn"] {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Responsive cards and grids */
+  .dashboard-content [class*="grid"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-content [class*="card"] {
+    width: 100%;
+  }
+}
+
+/* Small mobile breakpoint */
+@media (max-width: 640px) {
+  .dashboard-content [class*="-table-container"],
+  .dashboard-content [class*="-table-wrapper"] {
+    padding: 12px;
+  }
+
+  .dashboard-content table {
+    font-size: 0.85rem;
+  }
+
+  .dashboard-content th,
+  .dashboard-content td {
+    padding: 8px 6px;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 480px) {
+  .dashboard-content [class*="-table-container"],
+  .dashboard-content [class*="-table-wrapper"] {
+    padding: 8px;
+  }
+
+  .dashboard-content table {
+    font-size: 0.8rem;
+  }
+
+  .dashboard-content th,
+  .dashboard-content td {
+    padding: 6px 4px;
+  }
+
+  /* Smaller buttons and inputs */
+  .dashboard-content button,
+  .dashboard-content input,
+  .dashboard-content select {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+}
+
+/* Portrait orientation (phone view) */
+@media (orientation: portrait) and (max-width: 768px) {
+  /* Force vertical stacking */
+  .dashboard-content [class*="-header"],
+  .dashboard-content [class*="-controls"],
+  .dashboard-content [class*="-filters"],
+  .dashboard-content [class*="-actions"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  /* Full-width elements */
+  .dashboard-content [class*="-header"] > *,
+  .dashboard-content [class*="-controls"] > *,
+  .dashboard-content [class*="-filters"] > *,
+  .dashboard-content [class*="-actions"] > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  /* Responsive stats and compact elements */
+  .dashboard-content [class*="stats"],
+  .dashboard-content [class*="stat"] {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Keep all columns visible but scrollable */
+  .dashboard-content table {
+    min-width: 750px;
+  }
+
+  /* Simplify action buttons */
+  .dashboard-content [class*="-actions"] {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .dashboard-content [class*="-actions"] button {
+    width: 100%;
+  }
+}
+
+/* Landscape on small devices */
+@media (orientation: landscape) and (max-height: 600px) {
+  .dashboard-content {
+    padding: 8px;
+  }
+
+  .dashboard-content [class*="-header"] {
+    padding: 8px 12px;
+  }
+
+  .dashboard-content [class*="-controls"],
+  .dashboard-content [class*="-filters"] {
+    padding: 8px 12px;
+  }
+}

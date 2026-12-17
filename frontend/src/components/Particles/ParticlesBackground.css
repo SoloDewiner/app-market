@@ -1,0 +1,301 @@
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+#tsparticles {
+  width: 100%;
+  height: 100%;
+}
+
+/* Dark mode particles */
+.landing-page[data-theme='dark'] .particles-container {
+  background: 
+    radial-gradient(ellipse at bottom, #1a1a35 0%, #0a0a1a 100%),
+    repeating-linear-gradient(45deg, rgba(106, 0, 255, 0.05) 0px, rgba(106, 0, 255, 0.05) 1px, transparent 1px, transparent 11px),
+    repeating-linear-gradient(-45deg, rgba(0, 240, 255, 0.05) 0px, rgba(0, 240, 255, 0.05) 1px, transparent 1px, transparent 11px);
+}
+
+/* Light mode particles */
+.landing-page[data-theme='light'] .particles-container {
+  background: 
+    radial-gradient(ellipse at bottom, #d0d0ff 0%, #f0f0ff 100%),
+    repeating-linear-gradient(45deg, rgba(106, 0, 255, 0.1) 0px, rgba(106, 0, 255, 0.1) 1px, transparent 1px, transparent 11px),
+    repeating-linear-gradient(-45deg, rgba(0, 240, 255, 0.1) 0px, rgba(0, 240, 255, 0.1) 1px, transparent 1px, transparent 11px);
+}
+
+/* System preference particles */
+@media (prefers-color-scheme: dark) {
+  .landing-page:not([data-theme]) .particles-container {
+    background: 
+      radial-gradient(ellipse at bottom, #1a1a35 0%, #0a0a1a 100%),
+      repeating-linear-gradient(45deg, rgba(106, 0, 255, 0.05) 0px, rgba(106, 0, 255, 0.05) 1px, transparent 1px, transparent 11px),
+      repeating-linear-gradient(-45deg, rgba(0, 240, 255, 0.05) 0px, rgba(0, 240, 255, 0.05) 1px, transparent 1px, transparent 11px);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .landing-page:not([data-theme]) .particles-container {
+    background: 
+      radial-gradient(ellipse at bottom, #d0d0ff 0%, #f0f0ff 100%),
+      repeating-linear-gradient(45deg, rgba(106, 0, 255, 0.1) 0px, rgba(106, 0, 255, 0.1) 1px, transparent 1px, transparent 11px),
+      repeating-linear-gradient(-45deg, rgba(0, 240, 255, 0.1) 0px, rgba(0, 240, 255, 0.1) 1px, transparent 1px, transparent 11px);
+  }
+}
+
+/* Add a subtle animation to the background */
+.particles-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(106, 0, 255, 0.15) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(0, 240, 255, 0.15) 0%, transparent 20%),
+    radial-gradient(circle at 50% 40%, rgba(255, 0, 200, 0.1) 0%, transparent 15%);
+  animation: backgroundPulse 15s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes backgroundPulse {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  25% {
+    opacity: 0.5;
+    transform: scale(1.02);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+  75% {
+    opacity: 0.5;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+/* Add a subtle overlay for depth */
+.particles-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(0deg, rgba(10, 10, 26, 0.9) 0%, transparent 30%),
+    linear-gradient(180deg, rgba(10, 10, 26, 0.9) 0%, transparent 30%),
+    radial-gradient(circle at 20% 80%, rgba(106, 0, 255, 0.2) 0%, transparent 25%),
+    radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.2) 0%, transparent 25%);
+  z-index: 0;
+}
+
+.landing-page[data-theme='light'] .particles-container::after {
+  background: 
+    linear-gradient(0deg, rgba(240, 240, 255, 0.9) 0%, transparent 30%),
+    linear-gradient(180deg, rgba(240, 240, 255, 0.9) 0%, transparent 30%),
+    radial-gradient(circle at 20% 80%, rgba(106, 0, 255, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 80% 20%, rgba(0, 240, 255, 0.15) 0%, transparent 25%);
+}
+
+/* Add twinkling stars effect */
+.particles-container .star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  animation: twinkle var(--duration, 3s) infinite ease-in-out;
+  opacity: var(--opacity, 0.7);
+}
+
+/* Static Light Elements - Prominent background lights */
+.static-light-upper-left {
+  position: fixed;
+  top: 15%;
+  left: 10%;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.45) 0%, rgba(255, 215, 0, 0.18) 30%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 15s ease-in-out infinite alternate, lightGlow 8s ease-in-out infinite;
+}
+
+.static-light-lower-right {
+  position: fixed;
+  bottom: 20%;
+  right: 60%;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(255, 0, 200, 0.4) 0%, rgba(255, 0, 200, 0.15) 40%, transparent 75%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 18s ease-in-out infinite alternate, lightGlow 10s ease-in-out infinite;
+}
+
+.static-light-top-center {
+  position: fixed;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.35) 0%, rgba(0, 240, 255, 0.12) 35%, transparent 75%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 20s ease-in-out infinite alternate, lightGlow 12s ease-in-out infinite;
+}
+
+.static-light-right-middle {
+  position: fixed;
+  top: 35%;
+  right: 8%;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(106, 0, 255, 0.32) 0%, rgba(106, 0, 255, 0.1) 45%, transparent 80%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 22s ease-in-out infinite alternate, lightGlow 9s ease-in-out infinite;
+}
+
+.static-light-lower-left {
+  position: fixed;
+  bottom: 15%;
+  left: 20%;
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.3) 0%, rgba(255, 107, 53, 0.08) 50%, transparent 85%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 25s ease-in-out infinite alternate, lightGlow 11s ease-in-out infinite;
+}
+
+.static-light-upper-right {
+  position: fixed;
+  top: 25%;
+  right: 25%;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(0, 255, 136, 0.26) 0%, rgba(0, 255, 136, 0.07) 55%, transparent 90%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 17s ease-in-out infinite alternate, lightGlow 13s ease-in-out infinite;
+}
+
+.static-light-center {
+  position: fixed;
+  top: 45%;
+  left: 45%;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(255, 255, 0, 0.24) 0%, rgba(255, 255, 0, 0.06) 60%, transparent 95%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 19s ease-in-out infinite alternate, lightGlow 14s ease-in-out infinite;
+}
+
+.static-light-lower-right-small {
+  position: fixed;
+  bottom: 8%;
+  right: 12%;
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle, rgba(157, 78, 221, 0.22) 0%, rgba(157, 78, 221, 0.05) 65%, transparent 100%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 21s ease-in-out infinite alternate, lightGlow 15s ease-in-out infinite;
+}
+
+.static-light-left-middle {
+  position: fixed;
+  top: 50%;
+  left: 5%;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 20, 147, 0.2) 0%, rgba(255, 20, 147, 0.04) 70%, transparent 100%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 23s ease-in-out infinite alternate, lightGlow 16s ease-in-out infinite;
+}
+
+.static-light-bottom-center {
+  position: fixed;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 110px;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.18) 0%, rgba(0, 255, 255, 0.03) 75%, transparent 100%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 24s ease-in-out infinite alternate, lightGlow 17s ease-in-out infinite;
+}
+
+.static-light-upper-left-small {
+  position: fixed;
+  top: 10%;
+  left: 15%;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(255, 69, 0, 0.16) 0%, rgba(255, 69, 0, 0.02) 80%, transparent 100%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 16s ease-in-out infinite alternate, lightGlow 18s ease-in-out infinite;
+}
+
+.static-light-lower-left-small {
+  position: fixed;
+  bottom: 12%;
+  left: 8%;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, rgba(50, 205, 50, 0.14) 0%, rgba(50, 205, 50, 0.01) 85%, transparent 100%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: lightPulseMove 26s ease-in-out infinite alternate, lightGlow 19s ease-in-out infinite;
+}
+
+@keyframes lightPulseMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(10px, -8px);
+  }
+  50% {
+    transform: translate(-5px, 12px);
+  }
+  75% {
+    transform: translate(8px, 5px);
+  }
+  100% {
+    transform: translate(-3px, -10px);
+  }
+}
+
+@keyframes lightGlow {
+  0% {
+    opacity: 0.3;
+    filter: blur(40px);
+  }
+  50% {
+    opacity: 0.6;
+    filter: blur(60px);
+  }
+  100% {
+    opacity: 0.3;
+    filter: blur(40px);
+  }
+}

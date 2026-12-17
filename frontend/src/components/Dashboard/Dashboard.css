@@ -1,0 +1,347 @@
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: visible;
+}
+
+.dashboard main {
+  position: relative;
+  z-index: 10;
+}
+
+/* Dark mode styles - More technological and mysterious */
+.dashboard[data-theme='dark'] {
+  --sidebar-bg: rgba(18, 18, 37, 0.85);
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #121225;
+  --bg-tertiary: #1a1a35;
+  --text-primary: #e0e0ff;
+  --text-secondary: #a0a0c0;
+  --accent-primary: #00a0dd; /* Darker cyan for buttons */
+  --accent-primary-glow: #00f0ff; /* Brighter cyan for glows */
+  --accent-secondary: #00f0ff20;
+  --accent-tertiary: #6a00ff;
+  --accent-gradient: linear-gradient(135deg, var(--accent-primary-glow), var(--accent-tertiary));
+  --glow-primary: 0 0 15px rgba(0, 240, 255, 0.5);
+  --glow-secondary: 0 0 15px rgba(106, 0, 255, 0.5);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --border-radius: 8px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --transition: all 0.3s ease;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Light mode styles - More technological and mysterious */
+.dashboard[data-theme='light'] {
+  --sidebar-bg: rgba(240, 240, 255, 0.9);
+  --bg-primary: #f0f0ff;
+  --bg-secondary: #e0e0ff;
+  --bg-tertiary: #d0d0ff;
+  --text-primary: #0a0a1a;
+  --text-secondary: #3a3a5a;
+  --accent-primary: #007acc;
+  --accent-primary-glow: #00a0ff;
+  --accent-secondary: #00a0ff20;
+  --accent-tertiary: #4a00c0;
+  --accent-gradient: linear-gradient(135deg, var(--accent-primary-glow), var(--accent-tertiary));
+  --glow-primary: 0 0 15px rgba(0, 160, 255, 0.5);
+  --glow-secondary: 0 0 15px rgba(74, 0, 192, 0.5);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --border-radius: 8px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Default to system preference */
+@media (prefers-color-scheme: dark) {
+  .dashboard:not([data-theme]) {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #121225;
+    --bg-tertiary: #1a1a35;
+    --text-primary: #e0e0ff;
+    --text-secondary: #a0a0c0;
+    --accent-primary: #00f0ff;
+    --accent-secondary: #00f0ff20;
+    --accent-tertiary: #6a00ff;
+    --accent-gradient: linear-gradient(135deg, #00f0ff, #6a00ff, #00f0ff);
+    --glow-primary: 0 0 15px rgba(0, 240, 255, 0.5);
+    --glow-secondary: 0 0 15px rgba(106, 0, 255, 0.5);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --border-radius: 8px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .dashboard:not([data-theme]) {
+    --bg-primary: #f0f0ff;
+    --bg-secondary: #e0e0ff;
+    --bg-tertiary: #d0d0ff;
+    --text-primary: #0a0a1a;
+    --text-secondary: #3a3a5a;
+    --accent-primary: #00a0ff;
+    --accent-secondary: #00a0ff20;
+    --accent-tertiary: #4a00c0;
+    --accent-gradient: linear-gradient(135deg, #00a0ff, #4a00c0, #00a0ff);
+    --glow-primary: 0 0 15px rgba(0, 160, 255, 0.5);
+    --glow-secondary: 0 0 15px rgba(74, 0, 192, 0.5);
+    --success: #10b981;
+    --warning: #f59e0b;
+    --error: #ef4444;
+    --border-radius: 8px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+.dashboard-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s ease;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  overflow: hidden;
+  height: 100vh;
+  max-height: 100vh;
+}
+
+.dashboard-main.sidebar-open {
+  margin-left: 250px;
+}
+
+.dashboard[data-theme='dark'] .dashboard-main.sidebar-open {
+  filter: blur(4px) brightness(0.8);
+}
+
+.dashboard[data-theme='light'] .dashboard-main.sidebar-open {
+  filter: blur(4px) brightness(0.95);
+}
+
+.dashboard-main.sidebar-closed {
+  margin-left: 70px;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  /* Scrollbar styling */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  transition: scrollbar-color 0.3s ease;
+}
+
+/* Gradient background for glassy effect visibility */
+.dashboard[data-theme='dark'] .dashboard-content {
+  background: linear-gradient(135deg, 
+    rgba(10, 10, 26, 0.9) 0%, 
+    rgba(18, 18, 37, 0.8) 25%,
+    rgba(106, 0, 255, 0.15) 50%,
+    rgba(0, 240, 255, 0.1) 75%,
+    rgba(10, 10, 26, 0.9) 100%
+  );
+}
+
+.dashboard[data-theme='light'] .dashboard-content {
+  background: linear-gradient(135deg, 
+    rgba(240, 240, 255, 0.7) 0%, 
+    rgba(200, 220, 255, 0.6) 25%,
+    rgba(180, 160, 255, 0.3) 50%,
+    rgba(160, 220, 255, 0.3) 75%,
+    rgba(240, 240, 255, 0.7) 100%
+  );
+}
+
+/* Show scrollbar when scrolling class is active */
+.dashboard-content.scrolling {
+  scrollbar-color: var(--accent-primary) var(--bg-secondary);
+}
+
+/* Scrollbar styling for dashboard-content */
+.dashboard-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard-content::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.dashboard-content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+/* Show scrollbar thumb when scrolling */
+.dashboard-content.scrolling::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.dashboard-content.scrolling::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+}
+
+.dashboard-content.scrolling::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-secondary);
+}
+
+.dashboard-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.dashboard-placeholder h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  text-shadow: var(--glow-primary);
+}
+
+.dashboard-placeholder p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+}
+
+/* Scrollbar styling */
+.dashboard::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dashboard::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.dashboard::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+  box-shadow: var(--glow-primary);
+}
+
+.dashboard::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gradient);
+  box-shadow: var(--glow-secondary);
+}
+
+/* Responsive design */
+
+/* Tablet and below - Remove sidebar margins */
+@media (max-width: 1024px) {
+  .dashboard-main.sidebar-closed {
+    margin-left: 0;
+  }
+
+  .dashboard-content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-main.sidebar-open {
+    margin-left: 0;
+  }
+  
+  .dashboard-main.sidebar-closed {
+    margin-left: 0;
+  }
+
+  .dashboard-content {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-content {
+    padding: 10px;
+  }
+
+  .dashboard-placeholder h2 {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-placeholder p {
+    font-size: 1rem;
+  }
+}
+
+/* Portrait orientation (mobile/phone view) - height > width */
+@media (orientation: portrait) and (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .dashboard-main.sidebar-open,
+  .dashboard-main.sidebar-closed {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .dashboard-content {
+    padding: 12px;
+    overflow-x: hidden;
+  }
+
+  /* Make all content stack vertically */
+  .dashboard-content > * {
+    max-width: 100%;
+  }
+}
+
+/* Extra small phones in portrait */
+@media (orientation: portrait) and (max-width: 480px) {
+  .dashboard-content {
+    padding: 8px;
+  }
+
+  .dashboard-placeholder h2 {
+    font-size: 1.3rem;
+  }
+
+  .dashboard-placeholder p {
+    font-size: 0.9rem;
+  }
+}

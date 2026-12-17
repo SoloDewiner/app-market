@@ -1,0 +1,27 @@
+.balance-privacy-toggle {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 1;
+}
+
+.balance-privacy-toggle:hover:not(:disabled) {
+  color: var(--accent-primary);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.balance-privacy-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.landing-page[data-theme='dark'] .balance-privacy-toggle:hover:not(:disabled) {
+  background: rgba(0, 240, 255, 0.15);
+}

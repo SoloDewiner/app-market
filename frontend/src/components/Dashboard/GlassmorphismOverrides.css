@@ -1,0 +1,163 @@
+/**
+ * Glassmorphism Overrides for Dashboard
+ * Applies consistent translucent backgrounds across all dashboard sections
+ * to allow the beautiful background to show through
+ * 
+ * NOTE: All glassmorphism values are now controlled via CSS variables in /src/styles/glassmorphism.css
+ * Change values there to update all glassmorphism effects globally
+ */
+
+/* Global Dashboard Glassmorphism */
+.dashboard[data-theme='dark'] .search-input,
+.dashboard[data-theme='dark'] .filter-select,
+.dashboard[data-theme='dark'] .refresh-btn,
+.dashboard[data-theme='dark'] .back-btn {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  border: 1px solid var(--glass-border-dark);
+}
+
+.dashboard[data-theme='dark'] .search-input:hover,
+.dashboard[data-theme='dark'] .filter-select:hover,
+.dashboard[data-theme='dark'] .refresh-btn:hover,
+.dashboard[data-theme='dark'] .back-btn:hover {
+  background: var(--glass-bg-dark-hover);
+}
+
+/* Product Management */
+.dashboard[data-theme='dark'] .stat-item {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  border: 1px solid var(--glass-border-dark);
+}
+
+.dashboard[data-theme='dark'] .view-mode-btn {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  border: 1px solid var(--glass-border-dark);
+}
+
+.dashboard[data-theme='dark'] .action-confirmation {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* Light mode glass effect for product cards */
+.dashboard .product-card,
+.dashboard .product-list-item {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+}
+
+.dashboard .product-card:hover,
+.dashboard .product-list-item:hover {
+  background: var(--glass-bg-light-hover);
+}
+
+/* Dark mode overrides */
+.dashboard[data-theme='dark'] .product-card,
+.dashboard[data-theme='dark'] .product-list-item {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+}
+
+.dashboard[data-theme='dark'] .product-card:hover,
+.dashboard[data-theme='dark'] .product-list-item:hover {
+  background: var(--glass-bg-dark-hover);
+}
+
+.dashboard[data-theme='dark'] .plan-badge {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+}
+
+/* Analytics Section */
+.dashboard[data-theme='dark'] .analytics-card,
+.dashboard[data-theme='dark'] .chart-container,
+.dashboard[data-theme='dark'] .metrics-grid .metric-card {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* System Settings */
+.dashboard[data-theme='dark'] .settings-section,
+.dashboard[data-theme='dark'] .settings-card {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* System Monitor */
+.dashboard[data-theme='dark'] .monitor-card,
+.dashboard[data-theme='dark'] .system-stats-card {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* Modals and Overlays */
+.dashboard[data-theme='dark'] .modal-overlay {
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Forms and Inputs */
+.dashboard[data-theme='dark'] .form-input,
+.dashboard[data-theme='dark'] .form-textarea,
+.dashboard[data-theme='dark'] .form-select {
+  background: var(--glass-bg-dark);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* Dropdowns */
+.dashboard[data-theme='dark'] .dropdown-menu,
+.dashboard[data-theme='dark'] .context-menu {
+  background: var(--glass-bg-dark-hover);
+  backdrop-filter: var(--glass-blur-strong);
+  -webkit-backdrop-filter: var(--glass-blur-strong);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* Tooltips */
+.dashboard[data-theme='dark'] .tooltip {
+  background: var(--glass-bg-dark-hover);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-dark);
+}
+
+/* Light Mode Enhancements */
+.dashboard[data-theme='light'] .search-input,
+.dashboard[data-theme='light'] .filter-select,
+.dashboard[data-theme='light'] .refresh-btn,
+.dashboard[data-theme='light'] .back-btn {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dashboard[data-theme='light'] .product-card,
+.dashboard[data-theme='light'] .product-list-item,
+.dashboard[data-theme='light'] .analytics-card,
+.dashboard[data-theme='light'] .settings-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

@@ -1,0 +1,118 @@
+/**
+ * Glassmorphism Variables
+ * Centralized glassmorphism styles for consistent design across the application
+ * Change values here to update all glassmorphism effects globally
+ */
+
+:root {
+  /* Glassmorphism - Light Mode */
+  --glass-bg-light: rgba(255, 255, 255, 0.08);
+  --glass-bg-light-subtle: rgba(255, 255, 255, 0.05);
+  --glass-bg-light-hover: rgba(255, 255, 255, 0.12);
+  --glass-border-light: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(12px);
+  --glass-blur-subtle: blur(10px);
+  --glass-blur-strong: blur(16px);
+  
+  /* Glassmorphism - Dark Mode */
+  --glass-bg-dark: rgba(255, 255, 255, 0.05);
+  --glass-bg-dark-subtle: rgba(255, 255, 255, 0.03);
+  --glass-bg-dark-hover: rgba(255, 255, 255, 0.08);
+  --glass-border-dark: rgba(255, 255, 255, 0.1);
+  
+  /* Color Variables */
+  --accent-primary: #007bff;
+  --accent-primary-rgb: 0, 123, 255;
+  --accent-secondary: #0056b3;
+  --accent-secondary-rgb: 0, 86, 179;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --bg-primary: #1a1a1a;
+  --bg-secondary: rgba(255, 255, 255, 0.05);
+  --bg-tertiary: rgba(255, 255, 255, 0.1);
+  --border-radius: 8px;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --glow-primary: 0 0 20px rgba(0, 123, 255, 0.3);
+  
+  /* Status Colors */
+  --success: #10b981;
+  --success-rgb: 16, 185, 129;
+  --warning: #f59e0b;
+  --warning-rgb: 245, 158, 11;
+  --error: #ef4444;
+  --error-rgb: 239, 68, 68;
+  
+  /* Table specific - lighter for better readability */
+  --glass-table-header: rgba(255, 255, 255, 0.03);
+  --glass-table-row-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* Reusable Glassmorphism Classes */
+.glass-container {
+  background: var(--glass-bg-light);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-light);
+}
+
+.glass-container-subtle {
+  background: var(--glass-bg-light-subtle);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  border: 1px solid var(--glass-border-light);
+}
+
+.glass-container:hover {
+  background: var(--glass-bg-light-hover);
+}
+
+/* Dark Mode Overrides */
+[data-theme='dark'] .glass-container,
+.dashboard[data-theme='dark'] .glass-container {
+  background: var(--glass-bg-dark);
+  border: 1px solid var(--glass-border-dark);
+}
+
+[data-theme='dark'] .glass-container-subtle,
+.dashboard[data-theme='dark'] .glass-container-subtle {
+  background: var(--glass-bg-dark-subtle);
+  border: 1px solid var(--glass-border-dark);
+}
+
+[data-theme='dark'] .glass-container:hover,
+.dashboard[data-theme='dark'] .glass-container:hover {
+  background: var(--glass-bg-dark-hover);
+}
+
+/* Table Specific Glassmorphism */
+.glass-table-header {
+  background: var(--glass-table-header);
+  backdrop-filter: var(--glass-blur-subtle);
+  -webkit-backdrop-filter: var(--glass-blur-subtle);
+  border: 1px solid var(--glass-border-dark);
+}
+
+.glass-table-row:hover {
+  background: var(--glass-table-row-hover);
+}
+
+/* Dark theme refresh buttons */
+.dashboard[data-theme='dark'] .btn-refresh {
+  background: linear-gradient(135deg, rgba(36, 43, 63, 0.7), rgba(20, 24, 35, 0.55));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  box-shadow: 0 12px 30px rgba(3, 8, 20, 0.45);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+.dashboard[data-theme='dark'] .btn-refresh:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.35), rgba(20, 24, 35, 0.6));
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 16px 36px rgba(14, 116, 244, 0.45);
+}
+
+.dashboard[data-theme='dark'] .btn-refresh:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}

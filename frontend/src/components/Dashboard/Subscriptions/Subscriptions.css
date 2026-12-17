@@ -1,0 +1,195 @@
+/* 
+  Subscriptions Tab CSS - Modular, Reusable Styles
+  ================================================
+  
+  This file imports all modular styles for the Subscriptions tab.
+  The architecture follows the project rules with:
+  - File size under 500 lines
+  - Modular component-based structure
+  - Reusable styles
+  - Glassmorphism effects
+  - Dark/light mode compatibility
+*/
+
+/* Import modular styles */
+@import './styles/base.css';
+@import './styles/header.css';
+@import './styles/table.css';
+@import './styles/modal-step1.css';
+@import './styles/modal-step2.css';
+@import './styles/modal-step3.css';
+
+/* Search and filter row */
+.search-filter-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-filter-row .search-box {
+  flex: 0 1 auto;
+  min-width: 150px;
+  max-width: 220px;
+  width: 220px;
+}
+
+.search-filter-row .filter-select {
+  min-width: 150px;
+}
+
+.search-filter-row .btn-buy-subscription {
+  white-space: nowrap;
+}
+
+/* Additional shared animations and utilities */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.floating-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+.pulsing-element {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Utility classes for animations */
+.animate-in {
+  animation: fadeInScale 0.4s ease-out forwards;
+}
+
+.animate-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.animate-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.animate-delay-3 {
+  animation-delay: 0.3s;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 95%;
+    height: 95vh;
+  }
+  
+  .modal-content-step2 {
+    width: 95%;
+    height: 95vh;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .product-header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .confirmation-footer {
+    flex-direction: column;
+  }
+  
+  .btn-back-enhanced,
+  .btn-purchase-enhanced {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .subscriptions {
+    padding: 16px;
+  }
+  
+  .subscriptions-summary {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+  
+  .filter-buttons {
+    justify-content: center;
+  }
+  
+  .subscriptions-table {
+    font-size: 0.85rem;
+  }
+  
+  .subscriptions-table th,
+  .subscriptions-table td {
+    padding: 8px;
+  }
+  
+  .product-image {
+    width: 30px;
+    height: 30px;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .action-btn {
+    padding: 6px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Dark mode adjustments */
+.dashboard[data-theme='dark'] .confirmation-header {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.05), rgba(16, 185, 129, 0.02));
+}
+
+.dashboard[data-theme='dark'] .balance-section {
+  background: linear-gradient(135deg, rgba(67, 56, 202, 0.05), rgba(99, 102, 241, 0.02));
+}
+
+.dashboard[data-theme='dark'] .balance-warning {
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.1);
+}
+
+.dashboard[data-theme='dark'] .plan-card.recommended {
+  background: linear-gradient(135deg, rgba(67, 56, 202, 0.08), rgba(255, 255, 255, 0.05));
+}
+
+/* Print styles */
+@media print {
+  .modal-overlay,
+  .btn,
+  .action-buttons,
+  .search-container {
+    display: none !important;
+  }
+  
+  .subscriptions {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .subscriptions-content {
+    background: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}

@@ -1,0 +1,153 @@
+/* NumberInput Component Styles */
+
+.number-input-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.2s ease;
+}
+
+.number-input-container.compact {
+  padding: 4px 8px;
+  gap: 4px;
+  min-width: 140px;
+}
+
+.number-input-container.compact .number-input-field {
+  width: 50px;
+  min-width: 50px;
+}
+
+.number-input-container:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.btn-number-control {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.btn-number-control:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-primary);
+  transform: scale(1.05);
+}
+
+.btn-number-control:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btn-number-control:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.number-input-display {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.number-input-label {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  user-select: none;
+}
+
+.number-input-label.label-left {
+  margin-right: 2px;
+}
+
+.number-input-label.label-right {
+  margin-left: 2px;
+}
+
+.number-input-field {
+  width: 60px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 2px 4px;
+  text-align: center;
+  outline: none;
+}
+
+.number-input-field::-webkit-inner-spin-button,
+.number-input-field::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.number-input-field::-moz-appearance {
+  -moz-appearance: textfield;
+}
+
+/* Light mode glassmorphism */
+.dashboard[data-theme='light'] .number-input-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(241, 245, 249, 0.18));
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+}
+
+.dashboard[data-theme='light'] .btn-number-control {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(241, 245, 249, 0.3));
+  color: #1a1a1a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.dashboard[data-theme='light'] .btn-number-control:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.22), rgba(255, 255, 255, 0.85));
+  border-color: rgba(59, 130, 246, 0.7);
+  box-shadow: 0 6px 16px rgba(59, 130, 246, 0.25);
+}
+
+.dashboard[data-theme='light'] .number-input-label {
+  color: #64748b;
+}
+
+.dashboard[data-theme='light'] .number-input-field {
+  color: #1a1a1a;
+}
+
+/* Dark mode glassmorphism */
+.dashboard[data-theme='dark'] .number-input-container {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.dashboard[data-theme='dark'] .btn-number-control {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.dashboard[data-theme='dark'] .btn-number-control:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(0, 123, 255, 0.25), rgba(255, 255, 255, 0.08));
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}

@@ -1,0 +1,123 @@
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-weight: 500;
+}
+
+.status-indicator.small {
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.status-indicator.medium {
+  padding: 4px 8px;
+  font-size: 14px;
+}
+
+.status-indicator.large {
+  padding: 6px 12px;
+  font-size: 16px;
+}
+
+.status-indicator.enabled {
+  background-color: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+}
+
+.status-indicator.disabled {
+  background-color: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}
+
+.status-indicator.warning {
+  background-color: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-indicator.small .status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.status-indicator.large .status-dot {
+  width: 10px;
+  height: 10px;
+}
+
+.status-indicator.enabled .status-dot {
+  background-color: #28a745;
+  animation: pulse-dot-active 2s infinite;
+}
+
+.status-indicator.disabled .status-dot {
+  background-color: #dc3545;
+  animation: pulse-dot-inactive 2s infinite;
+}
+
+.status-indicator.warning .status-dot {
+  background-color: #ffc107;
+  animation: pulse-warning 2s infinite;
+}
+
+/* Reuse exact animations from ToggleButton for consistency */
+@keyframes pulse-dot-active {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7);
+  }
+  
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+  }
+  
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+  }
+}
+
+@keyframes pulse-dot-inactive {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+  }
+  
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+  }
+  
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+  }
+}
+
+@keyframes pulse-warning {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+  }
+  
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+  }
+  
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}

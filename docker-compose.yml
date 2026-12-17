@@ -1,0 +1,72 @@
+services:
+  # MongoDB Database
+  db:
+    image: mongo:4.4
+    container_name: app_db
+    restart: always
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - app_network
+    command: --setParameter diagnosticDataCollectionEnabled=false
+
+  # Node.js/Express Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: app_backend
+    restart: always
+    env_file:
+      - ./backend/.env
+    environment:
+      - DB_HOST=db
+      - DB_NAME=app_db
+    ports:
+      - "5001:5000"
+    depends_on:
+      - db
+    volumes:
+      - ./backend:/usr/src/app
+    networks:
+      - app_network
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: app_frontend
+    restart: always
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./frontend:/usr/src/app
+    networks:
+      - app_network
+
+  # Nginx Reverse Proxy
+  reverse-proxy:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: app_nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - app_network
+
+# Define the private network for inter-container communication
+networks:
+  app_network:
+    driver: bridge
+
+# Define volumes for data persistence
+volumes:
+  mongodb_data:
+    driver: local

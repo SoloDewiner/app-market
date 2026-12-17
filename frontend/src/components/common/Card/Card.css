@@ -1,0 +1,119 @@
+/* Base Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card Variants */
+.card-default {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-elevated {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-flat {
+  box-shadow: none;
+}
+
+.card-bordered {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+/* Card Padding */
+.card-padding-none .card-body {
+  padding: 0;
+}
+
+.card-padding-sm .card-body {
+  padding: 12px;
+}
+
+.card-padding-md .card-body {
+  padding: 20px;
+}
+
+.card-padding-lg .card-body {
+  padding: 32px;
+}
+
+/* Card States */
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  border-color: var(--accent-primary);
+}
+
+.card-clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-clickable:active {
+  transform: translateY(-2px);
+}
+
+/* Card Header */
+.card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Card Body */
+.card-body {
+  color: var(--text-primary);
+}
+
+/* Card Footer */
+.card-footer {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Dark Mode */
+.dashboard[data-theme='dark'] .card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dashboard[data-theme='dark'] .card-elevated {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.dashboard[data-theme='dark'] .card-hover:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Light Mode */
+.dashboard[data-theme='light'] .card {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dashboard[data-theme='light'] .card-elevated {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard[data-theme='light'] .card-hover:hover {
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard[data-theme='light'] .card-header,
+.dashboard[data-theme='light'] .card-footer {
+  border-color: rgba(0, 0, 0, 0.08);
+}

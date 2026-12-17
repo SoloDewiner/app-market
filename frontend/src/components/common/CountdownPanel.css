@@ -1,0 +1,63 @@
+.countdown-panel {
+  max-width: 400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.landing-page[data-theme='dark'] .countdown-panel {
+  background: rgba(18, 18, 37, 0.8);
+  border: 1px solid rgba(224, 224, 255, 0.1);
+}
+
+.countdown-panel h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.countdown-panel h2.success {
+  background: linear-gradient(135deg, #00f0ff, #00ff00, #00f0ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.countdown-panel h2.error {
+  background: linear-gradient(135deg, #ff0000, #ff00ff, #ff0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.countdown-panel p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.countdown-animation {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .countdown-panel {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .countdown-panel h2 {
+    font-size: 1.5rem;
+  }
+}

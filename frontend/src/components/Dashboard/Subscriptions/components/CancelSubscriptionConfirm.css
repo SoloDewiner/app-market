@@ -1,0 +1,388 @@
+/* Cancel Subscription Confirmation Component - Compact Version */
+.cancel-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1100;
+  padding: 20px;
+}
+
+.cancel-confirm-modal {
+  background: var(--bg-secondary);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 440px;
+  min-height: 520px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.dashboard[data-theme='dark'] .cancel-confirm-modal {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='light'] .cancel-confirm-modal {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.2);
+}
+
+.cancel-confirm-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(to right, rgba(239, 68, 68, 0.08), transparent);
+}
+
+.warning-icon {
+  color: var(--error);
+  font-size: 20px;
+}
+
+.cancel-confirm-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.cancel-confirm-body {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.cancel-confirm-body > p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+.cancel-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cancel-option {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.cancel-option:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.cancel-option:has(input:checked) {
+  border-color: var(--accent-primary);
+  background: rgba(var(--accent-primary-rgb), 0.12);
+  box-shadow: 0 0 0 1px rgba(var(--accent-primary-rgb), 0.3);
+}
+
+.cancel-option input[type="radio"] {
+  margin-top: 2px;
+  accent-color: var(--accent-primary);
+  width: 16px;
+  height: 16px;
+}
+
+.option-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.option-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.option-icon {
+  font-size: 14px;
+}
+
+.option-icon.immediate {
+  color: var(--error);
+}
+
+.option-icon.end-period {
+  color: var(--warning);
+}
+
+.option-description {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+}
+
+.refund-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.refund-label {
+  color: var(--text-secondary);
+}
+
+.refund-amount {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.refund-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background: rgba(var(--accent-primary-rgb), 0.05);
+  padding: 10px 12px;
+  border-radius: 6px;
+  border-left: 2px solid var(--accent-primary);
+}
+
+/* Other user warning banner */
+.other-user-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 10px;
+  margin: 0 20px;
+}
+
+.warning-shield-icon {
+  color: #f59e0b;
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.other-user-warning .warning-content {
+  flex: 1;
+}
+
+.other-user-warning .warning-content strong {
+  display: block;
+  color: #f59e0b;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.other-user-warning .warning-content p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Double confirmation checkbox */
+.double-confirm-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.double-confirm-checkbox:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.double-confirm-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #ef4444;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.double-confirm-checkbox span {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.double-confirm-checkbox span strong {
+  color: #ef4444;
+}
+
+.cancel-confirm-actions {
+  padding: 14px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-cancel-confirm,
+.btn-confirm-cancel {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-cancel-confirm {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.btn-cancel-confirm:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text-primary);
+}
+
+.btn-confirm-cancel {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-confirm-cancel:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
+}
+
+.btn-cancel-confirm:disabled,
+.btn-confirm-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinner-small {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Light mode styles */
+[data-theme='light'] .cancel-confirm-modal {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='light'] .warning-icon {
+  color: #f59e0b;
+}
+
+[data-theme='light'] .cancel-confirm-header h3 {
+  color: #1a1a1a;
+}
+
+[data-theme='light'] .cancel-confirm-body p {
+  color: #6b7280;
+}
+
+[data-theme='light'] .refund-info {
+  background: rgba(34, 197, 94, 0.05);
+  border-color: rgba(34, 197, 94, 0.1);
+}
+
+[data-theme='light'] .refund-info h4 {
+  color: #1a1a1a;
+}
+
+[data-theme='light'] .refund-row {
+  color: #4b5563;
+}
+
+[data-theme='light'] .refund-row.total {
+  color: #1a1a1a;
+}
+
+[data-theme='light'] .refund-amount {
+  color: #16a34a;
+}
+
+[data-theme='light'] .refund-note {
+  color: #9ca3af;
+}
+
+[data-theme='light'] .btn-cancel-confirm {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #374151;
+}
+
+[data-theme='light'] .btn-cancel-confirm:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .cancel-confirm-modal {
+    padding: 24px;
+    margin: 20px;
+  }
+
+  .cancel-confirm-actions {
+    flex-direction: column;
+  }
+
+  .btn-cancel-confirm,
+  .btn-confirm-cancel {
+    width: 100%;
+    justify-content: center;
+  }
+}

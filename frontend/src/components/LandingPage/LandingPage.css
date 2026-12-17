@@ -1,0 +1,112 @@
+.landing-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.landing-page main {
+  position: relative;
+  z-index: 10;
+}
+
+/* Dark mode styles - More technological and mysterious */
+.landing-page[data-theme='dark'] {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #121225;
+  --bg-tertiary: #1a1a35;
+  --text-primary: #e0e0ff;
+  --text-secondary: #a0a0c0;
+  --accent-primary: #00f0ff;
+  --accent-primary-rgb: 0, 240, 255;
+  --accent-secondary: #00f0ff20;
+  --accent-secondary-rgb: 0, 240, 255;
+  --accent-tertiary: #6a00ff;
+  --accent-tertiary-rgb: 106, 0, 255;
+  --accent-gradient: linear-gradient(135deg, #00f0ff, #6a00ff, #00f0ff);
+  --glow-primary: 0 0 15px rgba(0, 240, 255, 0.5);
+  --glow-secondary: 0 0 15px rgba(106, 0, 255, 0.5);
+}
+
+/* Light mode styles - More technological and mysterious */
+.landing-page[data-theme='light'] {
+  --bg-primary: #f0f0ff;
+  --bg-secondary: #e0e0ff;
+  --bg-tertiary: #d0d0ff;
+  --text-primary: #0a0a1a;
+  --text-secondary: #3a3a5a;
+  --accent-primary: #00a0ff;
+  --accent-primary-rgb: 0, 160, 255;
+  --accent-secondary: #00a0ff20;
+  --accent-secondary-rgb: 0, 160, 255;
+  --accent-tertiary: #4a00c0;
+  --accent-tertiary-rgb: 74, 0, 192;
+  --accent-gradient: linear-gradient(135deg, #00a0ff, #4a00c0, #00a0ff);
+  --glow-primary: 0 0 15px rgba(0, 160, 255, 0.5);
+  --glow-secondary: 0 0 15px rgba(74, 0, 192, 0.5);
+}
+
+/* Default to system preference */
+@media (prefers-color-scheme: dark) {
+  .landing-page:not([data-theme]) {
+    --bg-primary: #0a0a1a;
+    --bg-secondary: #121225;
+    --bg-tertiary: #1a1a35;
+    --text-primary: #e0e0ff;
+    --text-secondary: #a0a0c0;
+    --accent-primary: #00f0ff;
+  --accent-primary-rgb: 0, 240, 255;
+    --accent-secondary: #00f0ff20;
+  --accent-secondary-rgb: 0, 240, 255;
+    --accent-tertiary: #6a00ff;
+  --accent-tertiary-rgb: 106, 0, 255;
+    --accent-gradient: linear-gradient(135deg, #00f0ff, #6a00ff, #00f0ff);
+    --glow-primary: 0 0 15px rgba(0, 240, 255, 0.5);
+    --glow-secondary: 0 0 15px rgba(106, 0, 255, 0.5);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  .landing-page:not([data-theme]) {
+    --bg-primary: #f0f0ff;
+    --bg-secondary: #e0e0ff;
+    --bg-tertiary: #d0d0ff;
+    --text-primary: #0a0a1a;
+    --text-secondary: #3a3a5a;
+    --accent-primary: #00a0ff;
+  --accent-primary-rgb: 0, 160, 255;
+    --accent-secondary: #00a0ff20;
+  --accent-secondary-rgb: 0, 160, 255;
+    --accent-tertiary: #4a00c0;
+  --accent-tertiary-rgb: 74, 0, 192;
+    --accent-gradient: linear-gradient(135deg, #00a0ff, #4a00c0, #00a0ff);
+    --glow-primary: 0 0 15px rgba(0, 160, 255, 0.5);
+    --glow-secondary: 0 0 15px rgba(74, 0, 192, 0.5);
+  }
+}
+
+/* Smooth transitions */
+.landing-page {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Scrollbar styling */
+.landing-page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.landing-page::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.landing-page::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: 4px;
+  box-shadow: var(--glow-primary);
+}
+
+.landing-page::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gradient);
+  box-shadow: var(--glow-secondary);
+}

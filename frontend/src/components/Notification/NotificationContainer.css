@@ -1,0 +1,16 @@
+.notification-container {
+  position: fixed;
+  top: 85px; /* Position below the 70px header + 15px margin */
+  right: 20px;
+  z-index: 9999;
+  width: 350px;
+  max-width: calc(100vw - 40px);
+}
+
+@media (max-width: 768px) {
+  .notification-container {
+    width: calc(100vw - 40px);
+    right: 20px;
+    left: 20px;
+  }
+}

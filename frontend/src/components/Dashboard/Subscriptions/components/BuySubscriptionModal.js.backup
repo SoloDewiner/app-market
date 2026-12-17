@@ -1,0 +1,463 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  FiX, FiCheck, FiSearch, FiPackage, FiDollarSign, 
+  FiAlertCircle, FiShoppingCart, FiTag, FiInfo,
+  FiChevronRight, FiClock, FiZap
+} from 'react-icons/fi';
+
+const BuySubscriptionModal = ({ 
+  showModal, 
+  handleClose, 
+  userBalance,
+  onSubscriptionPurchased,
+  token,
+  addNotification
+}) => {
+  const [step, setStep] = useState(1); // 1: Select Product, 2: Select Plan, 3: Confirm
+  const [products, setProducts] = useState([]);
+  const [plans, setPlans] = useState([]);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [loadingProducts, setLoadingProducts] = useState(true);
+  const [loadingPlans, setLoadingPlans] = useState(false);
+  const [purchasing, setPurchasing] = useState(false);
+  const [productPage, setProductPage] = useState(1);
+  const [hasMoreProducts, setHasMoreProducts] = useState(true);
+
+  // Fetch available products
+  useEffect(() => {
+    if (showModal) {
+      fetchProducts();
+    }
+  }, [showModal]);
+
+  const fetchProducts = async (search = '') => {
+    try {
+      setLoadingProducts(true);
+      const params = new URLSearchParams({
+        page: productPage,
+        limit: 20,
+        search
+      });
+
+      const response = await fetch(`/api/subscriptions/products?${params}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setProducts(data.products || []);
+        setHasMoreProducts(data.pagination?.currentPage < data.pagination?.totalPages);
+      }
+    } catch (error) {
+      console.error('Error fetching products:', error);
+      addNotification({
+        type: 'error',
+        title: 'Error',
+        message: 'Failed to load products',
+        duration: 3000
+      });
+    } finally {
+      setLoadingProducts(false);
+    }
+  };
+
+  const fetchPlans = async (productId) => {
+    try {
+      setLoadingPlans(true);
+      const response = await fetch(`/api/subscriptions/products/${productId}/plans`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setPlans(data.plans || []);
+        setSelectedProduct(data.product);
+      }
+    } catch (error) {
+      console.error('Error fetching plans:', error);
+      addNotification({
+        type: 'error',
+        title: 'Error',
+        message: 'Failed to load product plans',
+        duration: 3000
+      });
+    } finally {
+      setLoadingPlans(false);
+    }
+  };
+
+  const handleProductSelect = (product) => {
+    setSelectedProduct(product);
+    fetchPlans(product._id);
+    setStep(2);
+  };
+
+  const handlePlanSelect = (plan) => {
+    setSelectedPlan(plan);
+    setStep(3);
+  };
+
+  const handlePurchase = async () => {
+    if (!selectedProduct || !selectedPlan) return;
+
+    try {
+      setPurchasing(true);
+      const response = await fetch('/api/subscriptions/create', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          productId: selectedProduct._id,
+          planId: selectedPlan._id
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        addNotification({
+          type: 'success',
+          title: 'Success',
+          message: 'Subscription created successfully!',
+          duration: 3000
+        });
+        onSubscriptionPurchased();
+      } else {
+        throw new Error(data.message || 'Failed to create subscription');
+      }
+    } catch (error) {
+      console.error('Error creating subscription:', error);
+      addNotification({
+        type: 'error',
+        title: 'Error',
+        message: error.message || 'Failed to create subscription',
+        duration: 3000
+      });
+    } finally {
+      setPurchasing(false);
+    }
+  };
+
+  const handleSearch = (e) => {
+    const value = e.target.value;
+    setSearchTerm(value);
+    if (value.length > 2 || value.length === 0) {
+      fetchProducts(value);
+    }
+  };
+
+  const handleBack = () => {
+    if (step === 2) {
+      setStep(1);
+      setSelectedPlan(null);
+    } else if (step === 3) {
+      setStep(2);
+    }
+  };
+
+  const formatBillingCycle = (cycle) => {
+    const cycleMap = {
+      'daily': '/day',
+      'weekly': '/week',
+      'monthly': '/month',
+      'quarterly': '/quarter',
+      'yearly': '/year',
+      'one_time': ' (one-time)'
+    };
+    return cycleMap[cycle] || `/${cycle}`;
+  };
+
+  const totalCost = selectedPlan ? 
+    (selectedPlan.pricing?.amount || 0) + (selectedPlan.pricing?.setupFee || 0) : 0;
+
+  if (!showModal) return null;
+
+  return (
+    <motion.div
+      className="modal-overlay"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={() => !purchasing && handleClose()}
+    >
+      <motion.div
+        className="modal-content modal-large"
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        exit={{ y: 40, opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="modal-header">
+          <h3>
+            <FiShoppingCart /> Buy Subscription
+            {step > 1 && (
+              <span className="modal-steps">
+                Step {step} of 3
+              </span>
+            )}
+          </h3>
+          <button 
+            className="modal-close-btn"
+            onClick={handleClose}
+            disabled={purchasing}
+          >
+            <FiX size={20} />
+          </button>
+        </div>
+
+        <div className="modal-body">
+          {/* Step 1: Select Product */}
+          {step === 1 && (
+            <div className="product-selection">
+              <div className="search-bar">
+                <FiSearch className="search-icon" />
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={searchTerm}
+                  onChange={handleSearch}
+                  className="modal-search-input"
+                />
+              </div>
+
+              {loadingProducts ? (
+                <div className="loading-container">
+                  <div className="loading-spinner"></div>
+                  <p>Loading available products...</p>
+                </div>
+              ) : products.length === 0 ? (
+                <div className="empty-state">
+                  <FiPackage size={48} />
+                  <h4>No Products Found</h4>
+                  <p>No products are currently available for subscription.</p>
+                </div>
+              ) : (
+                <div className="products-grid">
+                  {products.map((product) => (
+                    <motion.div
+                      key={product._id}
+                      className="product-card"
+                      whileHover={{ scale: 1.02 }}
+                      onClick={() => handleProductSelect(product)}
+                    >
+                      {product.icon && (
+                        <img 
+                          src={product.icon} 
+                          alt={product.name}
+                          className="product-icon"
+                        />
+                      )}
+                      <h4>{product.name}</h4>
+                      <p className="product-description">{product.description}</p>
+                      {product.category && (
+                        <span className="product-category">
+                          <FiTag size={12} />
+                          {product.category}
+                        </span>
+                      )}
+                      <button className="btn-select-product">
+                        Select Product
+                        <FiChevronRight size={16} />
+                      </button>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Step 2: Select Plan */}
+          {step === 2 && selectedProduct && (
+            <div className="plan-selection">
+              <div className="selected-product-header">
+                {selectedProduct.icon && (
+                  <img 
+                    src={selectedProduct.icon} 
+                    alt={selectedProduct.name}
+                    className="selected-product-icon"
+                  />
+                )}
+                <div>
+                  <h4>{selectedProduct.name}</h4>
+                  <p>{selectedProduct.description}</p>
+                </div>
+              </div>
+
+              {loadingPlans ? (
+                <div className="loading-container">
+                  <div className="loading-spinner"></div>
+                  <p>Loading plans...</p>
+                </div>
+              ) : plans.length === 0 ? (
+                <div className="empty-state">
+                  <FiPackage size={48} />
+                  <h4>No Plans Available</h4>
+                  <p>This product doesn't have any active plans.</p>
+                </div>
+              ) : (
+                <div className="plans-grid">
+                  {plans.map((plan) => (
+                    <motion.div
+                      key={plan._id}
+                      className={`plan-card ${plan.isRecommended ? 'recommended' : ''}`}
+                      whileHover={{ scale: 1.02 }}
+                      onClick={() => handlePlanSelect(plan)}
+                    >
+                      {plan.isRecommended && (
+                        <div className="plan-badge">
+                          <FiZap size={12} />
+                          Recommended
+                        </div>
+                      )}
+                      <h4>{plan.name}</h4>
+                      {plan.description && <p>{plan.description}</p>}
+                      <div className="plan-price">
+                        <span className="price-amount">${plan.pricing?.amount?.toFixed(2)}</span>
+                        <span className="price-cycle">{formatBillingCycle(plan.pricing?.billingCycle)}</span>
+                      </div>
+                      {plan.pricing?.trialEnabled && (
+                        <div className="trial-badge">
+                          <FiClock size={12} />
+                          {plan.pricing.trialDays} day trial
+                        </div>
+                      )}
+                      {plan.features && plan.features.length > 0 && (
+                        <ul className="plan-features">
+                          {plan.features.slice(0, 5).map((feature, index) => (
+                            <li key={index}>
+                              <FiCheck size={12} />
+                              {feature.name}
+                            </li>
+                          ))}
+                          {plan.features.length > 5 && (
+                            <li className="more-features">
+                              +{plan.features.length - 5} more features
+                            </li>
+                          )}
+                        </ul>
+                      )}
+                      <button className="btn-select-plan">
+                        Select Plan
+                        <FiChevronRight size={16} />
+                      </button>
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Step 3: Confirm Purchase */}
+          {step === 3 && selectedProduct && selectedPlan && (
+            <div className="purchase-confirmation">
+              <h4>Confirm Subscription</h4>
+              <p>You are about to subscribe to:</p>
+              
+              <div className="subscription-summary">
+                <div className="summary-item">
+                  <span className="summary-label">Product:</span>
+                  <span className="summary-value">{selectedProduct.name}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="summary-label">Plan:</span>
+                  <span className="summary-value">{selectedPlan.name}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="summary-label">Billing Cycle:</span>
+                  <span className="summary-value">{formatBillingCycle(selectedPlan.pricing?.billingCycle)}</span>
+                </div>
+                <div className="summary-item">
+                  <span className="summary-label">Amount:</span>
+                  <span className="summary-value">${selectedPlan.pricing?.amount?.toFixed(2)}</span>
+                </div>
+                {selectedPlan.pricing?.setupFee > 0 && (
+                  <div className="summary-item">
+                    <span className="summary-label">Setup Fee:</span>
+                    <span className="summary-value">${selectedPlan.pricing.setupFee.toFixed(2)}</span>
+                  </div>
+                )}
+                <div className="summary-item summary-total">
+                  <span className="summary-label">Total Cost:</span>
+                  <span className="summary-value">${totalCost.toFixed(2)}</span>
+                </div>
+              </div>
+
+              <div className="balance-info">
+                <div className={`balance-status ${userBalance >= totalCost ? 'sufficient' : 'insufficient'}`}>
+                  <FiDollarSign size={16} />
+                  <span>Current Balance: ${userBalance.toFixed(2)}</span>
+                </div>
+                {userBalance < totalCost && (
+                  <div className="modal-warning">
+                    <FiAlertCircle size={16} />
+                    <span>Insufficient balance. You need ${(totalCost - userBalance).toFixed(2)} more to complete this purchase.</span>
+                  </div>
+                )}
+              </div>
+
+              {selectedPlan.pricing?.trialEnabled && (
+                <div className="modal-info">
+                  <FiInfo size={16} />
+                  <span>This plan includes a {selectedPlan.pricing.trialDays}-day free trial. You'll be charged after the trial ends.</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className="modal-footer">
+          {step > 1 && (
+            <button 
+              className="btn-modal-back"
+              onClick={handleBack}
+              disabled={purchasing}
+            >
+              Back
+            </button>
+          )}
+          {step === 1 && (
+            <button 
+              className="btn-modal-cancel"
+              onClick={handleClose}
+            >
+              Cancel
+            </button>
+          )}
+          {step === 3 && (
+            <button 
+              className="btn-modal-confirm"
+              onClick={handlePurchase}
+              disabled={purchasing || userBalance < totalCost}
+            >
+              {purchasing ? (
+                <>
+                  <div className="btn-spinner"></div>
+                  Processing...
+                </>
+              ) : (
+                <>
+                  <FiCheck size={16} />
+                  Purchase Subscription
+                </>
+              )}
+            </button>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+export default BuySubscriptionModal;

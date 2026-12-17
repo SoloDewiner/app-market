@@ -1,0 +1,302 @@
+/* Header and Controls Styles */
+.subscriptions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  border-bottom: 1px solid var(--bg-tertiary);
+}
+
+.subscriptions-header-left h2 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.subscriptions-header-left p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+.subscriptions-header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-input {
+  padding: 10px 40px 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  min-width: 250px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+@media (max-width: 1024px) {
+  .subscriptions-controls {
+    padding: 16px 20px;
+  }
+
+  .subscriptions-filters {
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  .subscriptions-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .subscriptions-controls .search-container {
+    flex: 1 1 100%;
+  }
+
+  .subscriptions-controls-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .subscriptions-controls .btn-buy-subscription,
+  .subscriptions-controls .btn-refresh {
+    width: 100%;
+  }
+
+  .subscriptions-filters {
+    padding-top: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .subscriptions-filters {
+    flex-direction: column;
+  }
+
+  .subscriptions-filters > * {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .subscriptions-controls {
+    padding: 12px 16px;
+  }
+
+  .subscriptions-filters {
+    padding: 12px 16px;
+  }
+
+  .subscriptions-controls .btn-buy-subscription,
+  .subscriptions-controls .btn-refresh {
+    font-size: 0.95rem;
+    padding: 10px 16px;
+  }
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.btn-search {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.btn-search:hover {
+  color: var(--accent-primary);
+}
+
+.btn-refresh {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-refresh:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+.btn-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-buy-subscription {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.btn-buy-subscription:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 123, 255, 0.4);
+}
+
+.btn-buy-subscription:active {
+  transform: translateY(0);
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Controls Section */
+.subscriptions-header-wrapper {
+  width: 100%;
+}
+
+.subscriptions-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  gap: 16px;
+  border-bottom: 1px solid var(--bg-tertiary);
+  flex-wrap: wrap;
+}
+
+.subscriptions-controls .search-container {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.subscriptions-controls .search-container .search-input {
+  width: 100%;
+}
+
+.subscriptions-controls .btn-buy-subscription,
+.subscriptions-controls .btn-refresh {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.subscriptions-controls-actions {
+  display: flex;
+  gap: 12px;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+}
+
+/* Filters Section */
+.subscriptions-filters {
+  padding: 16px 24px;
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid var(--bg-tertiary);
+  flex-wrap: wrap;
+}
+
+.filter-select {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 200px;
+}
+
+.subscriptions-filters > * {
+  flex: 1 1 200px;
+  min-width: 180px;
+}
+
+.tab-header-actions .stats-compact {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tab-header-actions .stat-compact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex: 1 1 120px;
+  min-width: 120px;
+}
+
+.tab-header-actions .stat-compact-value {
+  font-weight: 600;
+}
+
+.filter-select:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--accent-primary);
+}
+
+.filter-select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.filter-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+}

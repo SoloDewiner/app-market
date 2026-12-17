@@ -1,0 +1,206 @@
+/* ===========================================
+   STANDARDIZED TABLE STYLES
+   Matches User Management table styling
+   Use these classes for consistent table appearance
+   =========================================== */
+
+/* Table Container */
+.table-container {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+/* Table Wrapper for horizontal scrolling */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+[data-theme='light'] .table-wrapper::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Table */
+.table {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: collapse;
+  background: transparent;
+}
+
+/* Table Header - Glassy effect matching User Management */
+.table-header {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.table-header-cell {
+  padding: 16px 12px;
+  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.table-header-cell.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.table-header-cell.sortable:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-primary);
+}
+
+.header-cell-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-icon {
+  font-size: 0.75rem;
+  color: var(--accent-primary);
+}
+
+/* Table Body - Matching User Management row styling */
+.table-body {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table-row {
+  background: transparent;
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-row:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table-row.hoverable:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.table-row.clickable {
+  cursor: pointer;
+}
+
+.table-row.clickable:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.table-cell {
+  padding: 16px 12px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Loading State */
+.table-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+}
+
+.table-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Empty State */
+.table-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* Dark Mode */
+.dashboard[data-theme='dark'] .table-container {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dashboard[data-theme='dark'] .table-header {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dashboard[data-theme='dark'] .table-row.hoverable:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Light Mode */
+.dashboard[data-theme='light'] .table-container {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dashboard[data-theme='light'] .table-header {
+  background: rgba(241, 245, 249, 0.8);
+}
+
+.dashboard[data-theme='light'] .table-header-cell {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  color: #64748b;
+}
+
+.dashboard[data-theme='light'] .table-row {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.dashboard[data-theme='light'] .table-row.hoverable:hover {
+  background: rgba(241, 245, 249, 0.5);
+}
